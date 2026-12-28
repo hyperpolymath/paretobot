@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: ghcr.io/hyperpolymath/oikos@sha256:0d983c758062305351a570c9b5bd4c213a450ef550aa0abaf3f41e04c072e45c
+      image: ghcr.io/hyperpolymath/paretobot@sha256:8f210ca489a70d6703bb3bb46216d8c92d22450632d2bb6e94d3cf8960f530e4
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
@@ -38,7 +38,11 @@ jobs:
             --output results.sarif
 
       - name: Upload SARIF to GitHub Security
-        if: always()
+        # Only when the scanner actually produced the file. With always(),
+        # a scanner failure (e.g. image pull denied) was masked by a second
+        # failure, "Path does not exist: results.sarif". The scanner step
+        # still fails the job honestly on its own.
+        if: ${{ !cancelled() && hashFiles('results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@4187e74d05793876e9989daffde9c3e66b4acd07 # v3
         with:
           sarif_file: results.sarif

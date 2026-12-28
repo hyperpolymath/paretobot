@@ -58,8 +58,12 @@ inputs:
   image:
     description: 'Container image to run'
     required: false
-    # Keep the legacy path until the new package passes anonymous pull and smoke tests.
-    default: 'ghcr.io/hyperpolymath/oikos@sha256:0d983c758062305351a570c9b5bd4c213a450ef550aa0abaf3f41e04c072e45c'
+    # The paretobot package passes anonymous pull (verified 2026-12-28:
+    # manifest 200, OCI revision 3becb85e21510c8afd51cac0c57cb0237197dbec,
+    # entrypoint oikosbot). The legacy oikos package now denies anonymous
+    # pull (token HTTP 403), so every caller on the old pin dies at
+    # `docker run` exit 125 before any SARIF exists.
+    default: 'ghcr.io/hyperpolymath/paretobot@sha256:8f210ca489a70d6703bb3bb46216d8c92d22450632d2bb6e94d3cf8960f530e4'
 
 outputs:
   output-file:
