@@ -211,9 +211,13 @@ keep them small and reviewable, say so plainly in the PR, and prefer a PR over
 == GHCR package migration
 
 The repository rename left the old package at `ghcr.io/hyperpolymath/oikos`.
-Keep it available for existing digest pins. The Action and example use the
-image from link:https://github.com/hyperpolymath/paretobot/actions/runs/50127346595[build 50127346595]
-until the new package is ready. The CLI command remains `oikosbot`.
+That package no longer allows anonymous pull (token HTTP 403, verified
+2026-12-28), so existing digest pins on it fail at `docker run` exit 125.
+The Action and example now pin `ghcr.io/hyperpolymath/paretobot` by digest
+(anonymous manifest verified 2026-12-28; OCI revision
+`3becb85e21510c8afd51cac0c57cb0237197dbec`, entrypoint `oikosbot`). The CLI
+command remains `oikosbot`. Consumers still on an old Action revision must
+either bump the Action pin or pass the new image via the `image:` input.
 
 . After the first successful publish to `ghcr.io/hyperpolymath/paretobot`,
   check its repository link and visibility. Obtain owner approval before
