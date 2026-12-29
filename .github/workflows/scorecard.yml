@@ -19,4 +19,5 @@ jobs:
       security-events: write
       # Lets the reusable workflow request an OIDC token for signed provenance.
       id-token: write
-    uses: hyperpolymath/standards/.github/workflows/scorecard-reusable.yml@da2c748aad55c1a1dcba00b60fe4a35017bc6540
+      actions: read
+    uses: metadatastician/standards/.github/workflows/scorecard-reusable.yml@00643bae0546d278d8c8447cb462b5cf96b0076e
